@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hailey Baby — VRChat</title>
+<meta name="description" content="Hailey Baby: bubble tea, dumplings y una cúpula bajo la luna en VRChat.">
+<meta property="og:title" content="Hailey Baby — VRChat">
+<meta property="og:image" content="img/recepcion.jpg">
+<link rel="icon" href="img/emblema-vip.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rj-badge">⚙ Website linked to <b>RJ Role System</b></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#top"><img src="img/logo.webp" alt="Hailey Baby"></a>
+  <button id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#salas"><span class="en">Rooms</span><span class="es">Salas</span></a><a href="#carta"><span class="en">Menu</span><span class="es">Carta</span></a><a href="#vip">VIP</a><a href="#frames"><span class="en">Frames</span><span class="es">Cuadros</span></a><a href="#fotos"><span class="en">Photos</span><span class="es">Fotos</span></a>
+    <a href="#registro" class="navbtn full" id="nav-reg"><span class="en">Register</span><span class="es">Registrarse</span></a><a href="admin.html" class="navbtn">♛ <span class="en">Administrators</span><span class="es">Administradores</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="slides"><img src="img/cupula2.jpg" alt="" class="on"><img src="img/mesas.jpg" alt=""><img src="img/premium.jpg" alt=""><img src="img/barra2.jpg" alt=""><img src="img/tarima.jpg" alt=""></div>
+    <div class="hero-text">
+      <span class="badge">VRChat · PC · Quest · iOS</span>
+      <h1><img class="big" src="img/logo.webp" alt="Hailey Baby"></h1>
+      <p><span class="en">Bubble tea, dumplings and a moonlit dome. Come in, order and stay.</span><span class="es">Bubble tea, dumplings y una cúpula bajo la luna. Entra, pide y quédate.</span></p>
+      <div class="cta"><a class="btn gold" href="#vip"><span class="en">VIP area</span><span class="es">Espacio VIP</span></a><a class="btn hot" href="#registro" id="hero-reg"><span class="en">Register free</span><span class="es">Registrarme gratis</span></a><a class="btn ghost" href="#salas"><span class="en">See the world</span><span class="es">Ver el mundo</span></a></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="salas"><h2><span class="en">The rooms</span><span class="es">Las salas</span></h2>
+    <p class="lead"><span class="en">Real photos taken inside the world.</span><span class="es">Fotos reales, hechas dentro del mundo.</span></p>
+    <div class="cards">
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/recepcion.jpg" alt="Reception"></div><h3><span class="en">Reception</span><span class="es">Recepción</span></h3><p><span class="en">Lanterns, blossom and the way into every room.</span><span class="es">Farolillos, flores y el paso a todas las salas.</span></p></article>
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/barra.jpg" alt="The bar"></div><h3><span class="en">The bar</span><span class="es">La barra</span></h3><p><span class="en">Order from the hologram menu and drink it for real in the world.</span><span class="es">Pide en la carta holográfica y bébetelo dentro del mundo.</span></p></article>
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/salon.jpg" alt="Lounge"></div><h3><span class="en">Lounge</span><span class="es">Salón</span></h3><p><span class="en">A calm room to sit down and talk.</span><span class="es">Una sala tranquila para sentarse y charlar.</span></p></article>
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/mesas.jpg" alt="Tables room"></div><h3><span class="en">Tables room</span><span class="es">Sala de mesas</span></h3><p><span class="en">Tables for your group, with the VIP area behind the cord.</span><span class="es">Mesas para tu grupo, con la zona VIP detrás del cordón.</span></p></article>
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/premium.jpg" alt="VIP Premium room"></div><h3><span class="en">VIP Premium room</span><span class="es">Sala VIP Premium</span></h3><p><span class="en">The heart window, a round stage, a dance pole and a door you can lock.</span><span class="es">El ventanal de corazón, tarima redonda, barra de baile y puerta con cierre.</span></p></article>
+      <article class="card reveal"><div class="pic"><img loading="lazy" src="img/cupula.jpg" alt="Moon dome"></div><h3><span class="en">Moon dome</span><span class="es">Cúpula de la luna</span></h3><p><span class="en">A garden under the stars with a long floating stage and a big screen.</span><span class="es">Un jardín bajo las estrellas con tarima flotante y pantalla gigante.</span></p></article>
+    </div></section>
+
+  <div class="belt" aria-hidden="true"><div id="belt"></div></div>
+
+  <section class="wrap" id="carta"><h2><span class="en">The menu</span><span class="es">La carta</span></h2>
+    <p class="lead"><span class="en">50 drinks and dumplings. You order them, pick them up and finish them inside the world.</span><span class="es">50 bebidas y dumplings. Los pides, los coges y te los acabas dentro del mundo.</span></p>
+    <div class="chips" id="cats"></div><div class="menu" id="menugrid"></div></section>
+
+  <section class="wrap"><h2><span class="en">The six VIP glasses</span><span class="es">Las seis copas VIP</span></h2>
+    <p class="lead"><span class="en">Each one has its own glass. Only VIPs can order them.</span><span class="es">Cada una con su propio vaso. Solo las piden los VIP.</span></p>
+    <div class="cups">
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-loto.jpg" alt="Loto Imperial"><figcaption><b>Loto Imperial</b><small><span class="en">Gold, honey and peach</span><span class="es">Oro, miel y melocotón</span></small></figcaption></figure>
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-luna.jpg" alt="Luna Hanabira"><figcaption><b>Luna Hanabira</b><small><span class="en">Sakura and lychee</span><span class="es">Sakura y lichi</span></small></figcaption></figure>
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-rubi.jpg" alt="Rubí Bara"><figcaption><b>Rubí Bara</b><small><span class="en">Pomegranate and rose</span><span class="es">Granada y rosa</span></small></figcaption></figure>
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-orbita.jpg" alt="Órbita Sumire"><figcaption><b>Órbita Sumire</b><small><span class="en">Ube and blueberry</span><span class="es">Ube y mora azul</span></small></figcaption></figure>
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-caliz.jpg" alt="Cáliz Hasu"><figcaption><b>Cáliz Hasu</b><small><span class="en">Mango and golden honey</span><span class="es">Mango y miel dorada</span></small></figcaption></figure>
+      <figure class="cup reveal"><img loading="lazy" src="img/copa-rosa.jpg" alt="Rosa Suzu"><figcaption><b>Rosa Suzu</b><small><span class="en">Strawberry and rose</span><span class="es">Fresa y rosa</span></small></figcaption></figure>
+    </div></section>
+
+  <section class="wrap" id="vip"><h2><span class="en">VIP area</span><span class="es">Espacio VIP</span></h2>
+    <p class="lead"><span class="en">The role arrives in the world by itself, with your VRChat name.</span><span class="es">El rol llega solo al mundo, con tu nombre de VRChat.</span></p>
+    <div class="prices">
+      <article class="price reveal"><img src="img/emblema-vip.webp" alt="VIP"><h3>VIP</h3><div class="amount"><strong data-price="vip">—</strong><small><span class="en">/ 7 days</span><span class="es">/ 7 días</span></small></div>
+        <ul><li><span class="en">VIP area behind the cord in the tables room</span><span class="es">Zona VIP detrás del cordón en la sala de mesas</span></li><li><span class="en">Access to the VIP Premium heart room</span><span class="es">Entrada a la sala del corazón</span></li><li><span class="en">The 6 VIP glasses and the 6 VIP dumplings</span><span class="es">Las 6 copas VIP y los 6 dumplings VIP</span></li><li><span class="en">VIP emblem over your head</span><span class="es">Emblema VIP sobre tu cabeza</span></li></ul>
+        <button class="btn hot buy" type="button" data-key="vip" data-plan="VIP"><span class="en">I want VIP</span><span class="es">Quiero VIP</span></button></article>
+      <article class="price premium reveal"><span class="ribbon"><span class="en">The most complete</span><span class="es">El más completo</span></span><img src="img/emblema-premium.webp" alt="VIP Premium"><h3>VIP Premium</h3><div class="amount"><strong data-price="premium">—</strong><small><span class="en">/ 30 days</span><span class="es">/ 30 días</span></small></div>
+        <ul><li><span class="en">Everything in VIP, for 30 days</span><span class="es">Todo lo del VIP, durante 30 días</span></li><li><span class="en">Gift a VIP to a friend inside the world</span><span class="es">Regala un VIP a un amigo dentro del mundo</span></li><li><span class="en">Your own VIP Premium emblem</span><span class="es">Tu propio emblema de VIP Premium</span></li></ul>
+        <button class="btn gold buy" type="button" data-key="premium" data-plan="VIP Premium"><span class="en">I want Premium</span><span class="es">Quiero Premium</span></button></article>
+    </div>
+    <div class="gift reveal"><h3><span class="en">How it works</span><span class="es">Cómo funciona</span></h3>
+      <ol class="how"><li><b>1</b><span class="en">Register with your email</span><span class="es">Regístrate con tu correo</span></li><li><b>2</b><span class="en">Choose VIP or a frame and write your VRChat name</span><span class="es">Elige VIP o un cuadro y escribe tu nombre de VRChat</span></li><li><b>3</b><span class="en">Pay the way you like</span><span class="es">Paga como prefieras</span></li><li><b>4</b><span class="en">It is accepted and appears in the world by itself</span><span class="es">Se acepta y aparece solo en el mundo</span></li></ol>
+      <h3 style="margin-top:26px"><span class="en">Ways to pay</span><span class="es">Formas de pago</span></h3><div class="paychips" id="paychips"></div></div>
+  </section>
+
+  <section class="wrap" id="frames"></section>
+
+  <section class="wrap" id="fotos"><h2><span class="en">Photos</span><span class="es">Fotos</span></h2><div class="grid">
+      <img loading="lazy" src="img/recepcion.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/cupula2.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/barra2.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/premium.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/bubble.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/salon2.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/tarima.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/maquinas.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/malteadas.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/zonavip.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/redonda.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/carta.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/cuadros.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/recibidor.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/mesas2.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/cupula3.jpg" alt="Hailey Baby">
+      <img loading="lazy" src="img/portal.jpg" alt="Hailey Baby">
+  </div></section>
+
+  <section class="wrap" id="registro"><h2><span class="en">Come in</span><span class="es">Entra</span></h2>
+    <div class="doors">
+      <div class="door" id="reg-door"><div class="ico">🌸</div><h3><span class="en">Registration</span><span class="es">Registro</span></h3>
+        <div id="reg-out">
+          <p class="hint"><span class="en">Free. To buy VIP, get your frame, join giveaways and write to the club.</span><span class="es">Gratis. Para comprar VIP, tener tu cuadro, entrar en sorteos y escribir al club.</span></p>
+          <div class="stack" style="margin-top:14px">
+            <label class="adult"><input type="checkbox" id="adult"> <span class="en">I am 18 or older</span><span class="es">Soy mayor de 18 años</span></label>
+            <label class="adult"><input type="checkbox" id="agree"><span><span id="agree-text"></span> <a id="agree-link" class="plink" href="privacy.html" target="_blank"></a></span></label>
+            <form id="gate-mail" class="stack"><input id="gm" type="email" autocomplete="email" required aria-label="Email"><input id="gm-web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn hot"><span class="en">Send me a code</span><span class="es">Enviarme un código</span></button></form>
+            <form id="gate-code" class="stack" hidden><input id="gc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-label="Code"><button class="btn hot"><span class="en">Enter</span><span class="es">Entrar</span></button><button type="button" class="link" id="gate-back"><span class="en">Use another email</span><span class="es">Usar otro correo</span></button></form>
+            <button type="button" class="btn hot" id="gate-go" hidden><span class="en">Continue</span><span class="es">Continuar</span></button>
+          </div></div>
+        <div id="reg-in-box" hidden><p class="paidok">✔ <span class="en">You are registered</span><span class="es">Ya estás dentro</span></p><p id="reg-mail"></p><div id="myframes" class="stack" hidden></div><p><a class="btn gold" href="#vip"><span class="en">Go to the VIP area</span><span class="es">Ir al espacio VIP</span></a></p><button type="button" class="link" id="signout"><span class="en">Sign out</span><span class="es">Salir</span></button></div>
+        <form id="gate-boss" class="stack" hidden><h3 id="boss-title"></h3><p id="boss-text" class="hint"></p><input id="boss-pass" type="password" autocomplete="current-password" required><input id="boss-pass2" type="password" autocomplete="new-password" hidden><button class="btn gold" id="boss-go"></button><a class="link" id="boss-help" href="admin.html#start"></a></form>
+        <p id="gate-msg" role="status"></p>
+      </div>
+      <div class="door admin2"><div class="ico">♛</div><h3><span class="en">Administrators</span><span class="es">Administradores</span></h3>
+        <p class="hint"><span class="en">Only for the Hailey Baby team: sales, VIP, frames, prices and messages. Email, password and code.</span><span class="es">Solo para el equipo de Hailey Baby: ventas, VIP, cuadros, precios y mensajes. Con correo, contraseña y código.</span></p>
+        <p style="margin-top:18px"><a class="btn gold" href="admin.html"><span class="en">Administration entrance</span><span class="es">Entrada de administración</span></a></p></div>
+    </div></section>
+
+  <div id="inside"></div>
+
+  <section class="wrap" id="faq"><h2><span class="en">Questions</span><span class="es">Preguntas</span></h2>
+    <details><summary><span class="en">How do I get the VIP?</span><span class="es">¿Cómo recibo el VIP?</span></summary><p><span class="en">Register, choose VIP and write your exact VRChat name. Once the payment is accepted, the world gives you the role by itself in a few minutes.</span><span class="es">Regístrate, elige VIP y escribe tu nombre exacto de VRChat. Cuando se acepta el pago, el mundo te da el rol solo en unos minutos.</span></p></details>
+    <details><summary><span class="en">How does my picture get on the wall?</span><span class="es">¿Cómo sale mi imagen en la pared?</span></summary><p><span class="en">Buy a frame by its number and upload your picture. When the club accepts it, it appears in the world by itself. In VRChat, turn on “Allow Untrusted URLs” if you cannot see it.</span><span class="es">Compra un cuadro por su número y sube tu imagen. Cuando el club la acepta, sale sola en el mundo. En VRChat, activa «Allow Untrusted URLs» si no la ves.</span></p></details>
+    <details><summary><span class="en">Does registering cost anything?</span><span class="es">¿Registrarse cuesta algo?</span></summary><p><span class="en">No. It is free and only needs your email.</span><span class="es">No. Es gratis y solo hace falta tu correo.</span></p></details>
+    <details><summary><span class="en">What can I play it on?</span><span class="es">¿En qué puedo entrar?</span></summary><p><span class="en">The world is made for PC, Quest and iOS.</span><span class="es">El mundo está hecho para PC, Quest y iOS.</span></p></details>
+    <details><summary><span class="en">Do you see my card?</span><span class="es">¿Veis mi tarjeta?</span></summary><p><span class="en">No. Payments happen on the page of PayPal, Stripe or the service you choose.</span><span class="es">No. Se paga en la página de PayPal, Stripe o el servicio que elijas.</span></p></details>
+  </section>
+</main>
+<footer><img src="img/logo.webp" alt="Hailey Baby" style="height:70px"><p><span class="en">A VRChat world by RAFAOwO</span><span class="es">Un mundo de VRChat de RAFAOwO</span> · <a class="plink" href="privacy.html"><span class="en">Data protection</span><span class="es">Protección de datos</span></a> · <a class="plink" href="admin.html"><span class="en">Administrators</span><span class="es">Administradores</span></a></p></footer>
+
+<dialog id="buy"><h3 id="buy-plan"></h3><p id="buy-off" class="offertag"></p>
+  <form id="regform" class="stack"><p id="name-rule" class="namerule"></p><label for="vrname"><span class="en">Your exact VRChat name</span><span class="es">Tu nombre exacto de VRChat</span></label><input id="vrname" maxlength="64" minlength="2" required autocomplete="off"><label for="vrname2" id="name2-label"></label><input id="vrname2" maxlength="64" minlength="2" required autocomplete="off"><label class="adult"><input type="checkbox" required><span id="sure-text"></span></label><button class="btn hot"><span class="en">Continue to payment</span><span class="es">Seguir al pago</span></button></form>
+  <div id="pic"></div><div id="pay"></div><p id="reg-msg" class="paynote" role="status"></p><button type="button" class="link" id="buy-close"><span class="en">Close</span><span class="es">Cerrar</span></button></dialog>
+<dialog id="zoom"><img src="" alt=""></dialog>
+<button id="globe" aria-label="Language" aria-expanded="false">🌐</button>
+<div id="langs" hidden><button data-lang="es">Español</button><button data-lang="en">English</button></div>
+<script src="config.js"></script>
+<script src="shop.js"></script>
+<script src="extras.js"></script>
+<script src="frames.js"></script>
+<script src="chat.js"></script>
+<script src="carta.js"></script>
+<script src="app.js"></script>
+<script src="youtube.js"></script>
+</body>
+</html>
