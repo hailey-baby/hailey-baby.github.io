@@ -29,7 +29,7 @@
   }
   // El vídeo solo se carga cuando la persona pulsa: antes no hay cookies de YouTube
   function start() {
-    const [v, l] = now.split("|"), q = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, ...(l ? { list: l } : own ? {} : { playlist: NEXT.filter(x => x !== v).join(",") }) });
+    const [v, l] = now.split("|"), q = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, ...(l ? { list: l } : own ? {} : { playlist: [v, ...NEXT.filter(x => x !== v)].join(",") }) });
     const frame = el("iframe", { src: `https://www.youtube-nocookie.com/embed/${v || "videoseries"}?${q}`, title: "YouTube", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" });
     view.replaceChildren(frame); box.classList.add("on"); box.classList.remove("idle");
   }
