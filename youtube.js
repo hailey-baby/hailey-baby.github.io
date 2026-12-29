@@ -3,6 +3,8 @@
   const TT = { en: ["Hailey Baby Radio", "Paste a YouTube link", "Play", "That is not a YouTube link.", "Minimise", "Open", "Close"], es: ["Radio Hailey Baby", "Pega un enlace de YouTube", "Poner", "Eso no es un enlace de YouTube.", "Minimizar", "Abrir", "Cerrar"] };
   const t = () => TT[document.documentElement.lang] || TT.en;
   const el = shopEl, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  // Lo que suena después del vídeo que pone el equipo: cafeterías japonesas y pop alegre. Pasan solos, sin repetir
+  const NEXT = ["XN9avBWXOio", "Uj93hicGDNc", "4gunptlfRWQ", "6iMw7Fht4Rs", "4p9ER9wW6BA", "UX4taszimO0", "zZRkSafO7vg", "iC0UkNAjKos", "kkPCFas1KRc"];
   // "video|lista", igual que en el servidor
   const parse = url => {
     if (!/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(url)) return null;
@@ -16,7 +18,7 @@
   const form = el("form", {}, input, go), box = el("div", { id: "yt", className: "min idle" }, head, view, form, note);
   const reopen = el("button", { id: "yt-open", type: "button", textContent: "▶", hidden: true });
   document.body.append(box, reopen);
-  let now = "";
+  let now = "", own = false; // own: enlace que pegó la persona; suena solo ese
   const words = () => { title.textContent = t()[0]; input.placeholder = t()[1]; go.textContent = t()[2]; const m = box.classList.contains("min"); min.textContent = m ? "▢" : "—"; min.title = m ? t()[5] : t()[4]; min.ariaLabel = min.title; close.title = close.ariaLabel = t()[6]; reopen.title = reopen.ariaLabel = "YouTube"; play.ariaLabel = t()[2]; };
   const small = on => { box.classList.toggle("min", on); words(); };
   function cue(code) {
@@ -27,7 +29,7 @@
   }
   // El vídeo solo se carga cuando la persona pulsa: antes no hay cookies de YouTube
   function start() {
-    const [v, l] = now.split("|"), q = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, ...(l ? { list: l } : { loop: 1, playlist: v }) });
+    const [v, l] = now.split("|"), q = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, ...(l ? { list: l } : own ? {} : { playlist: NEXT.filter(x => x !== v).join(",") }) });
     const frame = el("iframe", { src: `https://www.youtube-nocookie.com/embed/${v || "videoseries"}?${q}`, title: "YouTube", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" });
     view.replaceChildren(frame); box.classList.add("on"); box.classList.remove("idle");
   }
@@ -36,7 +38,7 @@
   min.onclick = () => small(!box.classList.contains("min"));
   close.onclick = () => { stop(); box.hidden = true; reopen.hidden = false; put("ytClosed", "1"); };
   reopen.onclick = () => { box.hidden = false; reopen.hidden = true; small(false); put("ytClosed", ""); };
-  form.onsubmit = e => { e.preventDefault(); const c = parse(input.value.trim()); note.textContent = c ? "" : t()[3]; if (c) { input.value = ""; cue(c); start(); } };
+  form.onsubmit = e => { e.preventDefault(); const c = parse(input.value.trim()); note.textContent = c ? "" : t()[3]; if (c) { input.value = ""; own = true; cue(c); start(); } };
   // Arrastrar por la barra
   let grab = null;
   head.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; const r = box.getBoundingClientRect(); grab = [e.clientX - r.left, e.clientY - r.top]; head.setPointerCapture(e.pointerId); view.style.pointerEvents = "none"; });
