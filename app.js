@@ -172,7 +172,7 @@ $("#signout").addEventListener("click", async () => {
 // ---------- comprar ----------
 let plan = "vip", frameN = 0;
 const planPrice = { vip: "", premium: "" };
-const askOwner = draft => { window.chatDraft = draft; $("#chat-open")?.click(); };
+const askOwner = draft => { window.chatDraft = draft; window.chatKind = "other"; $("#chat-open")?.click(); };
 function openBuy(key, n, title) {
   if (!inside) { wanted = [key, n, title]; $("#registro").scrollIntoView(); msg(text("first")); return; }
   plan = key; frameN = n;
@@ -254,4 +254,5 @@ try { saved = localStorage.getItem("lang"); } catch {}
 setLang(saved || (navigator.language.startsWith("es") ? "es" : "en"));
 framesPublic($("#frames"));
 chatBuyer();
+$$(".chatgo").forEach(b => b.addEventListener("click", () => { window.chatKind = b.dataset.kind || ""; $("#chat-open").click(); }));
 if (account) cardReturn().finally(() => enter(false));

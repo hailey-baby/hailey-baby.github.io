@@ -330,3 +330,4 @@ h2::after{content:"❀";display:block;font-size:1.1rem;color:var(--gold);margin-
 .tour figcaption{padding:8px}
 #partnerbox[hidden]{display:none}
 @keyframes tourin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.topics{border:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.topics legend{color:var(--gold);font-weight:700;margin:0 auto 8px}.topics label{cursor:pointer}.topics input{position:absolute;opacity:0;width:1px;height:1px}.topics span{display:block;border:1px solid var(--pink);border-radius:99px;padding:8px 14px}.topics input:checked+span{background:var(--gold);color:#2a1500;border-color:var(--gold);font-weight:700}.topics input:focus-visible+span{outline:2px solid #fff}
