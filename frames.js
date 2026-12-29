@@ -2,11 +2,11 @@
 const FRAME_TOTAL = 8;
 const FRAME_AREAS = [[[2, 5, 4], "reception"], [[1, 6], "lounge"], [[3, 7], "tables"], [[8], "heart"]];
 const FRAME_T = (() => {
-  const keys = "nav,title,lead,price,ask_price,free,taken,want,draft,all,only_free,reception,lounge,tables,heart,s,m,l,soon,buy,askprice,week,month,once,frames,freen,askdraft,from".split(",");
+  const keys = "nav,title,lead,price,ask_price,free,taken,want,draft,all,only_free,reception,lounge,tables,heart,s,m,l,soon,buy,askprice,week,month,once,frames,freen,askdraft,from,where".split(",");
   const make = s => Object.fromEntries(s.split("|").map((v, i) => [keys[i], v]));
   return {
-    en: make("VIP frames|Your picture inside the world|Every frame in Hailey Baby has a hologram number. Pick yours, upload your picture and it goes on the wall when the club accepts it.|Price|ask the club|Available|Taken|I want this one|Hi! I want VIP frame number|All|Only available|Reception|Lounge|Tables room|VIP Premium room|Round or square|Portrait|Large landscape|Price coming soon|Buy|Ask the price|per week|per month|one payment|frames|free|Hi! How much is|from"),
-    es: make("Cuadros VIP|Tu imagen dentro del mundo|Cada cuadro de Hailey Baby tiene su número holográfico. Elige el tuyo, sube tu imagen y sale en la pared cuando el club la acepta.|Precio|pregunta al club|Disponible|Ocupado|Quiero este|¡Hola! Quiero el cuadro VIP número|Todos|Solo disponibles|Recibidor|Salón|Sala de mesas|Sala VIP Premium|Redondo o cuadrado|Vertical|Grande apaisado|Precio muy pronto|Comprar|Preguntar precio|por semana|por mes|un solo pago|cuadros|libres|¡Hola! ¿Cuánto cuesta|desde")
+    en: make("VIP frames|Your picture inside the world|Every frame in Hailey Baby has a hologram number. Pick yours, upload your picture and it goes on the wall when the club accepts it.|Price|ask the club|Available|Taken|I want this one|Hi! I want VIP frame number|All|Only available|Reception|Lounge|Tables room|VIP Premium room|Round or square|Portrait|Large landscape|Price coming soon|Buy|Ask the price|per week|per month|one payment|frames|free|Hi! How much is|from|Where is it?"),
+    es: make("Cuadros VIP|Tu imagen dentro del mundo|Cada cuadro de Hailey Baby tiene su número holográfico. Elige el tuyo, sube tu imagen y sale en la pared cuando el club la acepta.|Precio|pregunta al club|Disponible|Ocupado|Quiero este|¡Hola! Quiero el cuadro VIP número|Todos|Solo disponibles|Recibidor|Salón|Sala de mesas|Sala VIP Premium|Redondo o cuadrado|Vertical|Grande apaisado|Precio muy pronto|Comprar|Preguntar precio|por semana|por mes|un solo pago|cuadros|libres|¡Hola! ¿Cuánto cuesta|desde|¿Dónde está?")
   };
 })();
 // Forma y tamaño real en el mundo (metros, ancho x alto). La imagen se recorta aquí a esa forma.
@@ -50,7 +50,8 @@ function framesPublic(box) {
         const img = frameEl("img", { loading: "lazy", alt: "#" + n, src: v ? `frames/${frameFile(n)}?v=${v}` : `img/frames/${frameFile(n)}` });
         img.onerror = () => { img.onerror = null; img.src = `img/frames/${frameFile(n)}`; };
         const card = frameEl("article", { className: "framecard" + (used ? " used" : "") + (FRAME_ROUND.includes(n) ? " round" : "") },
-          frameEl("b", { textContent: "#" + n }), img, frameEl("small", { textContent: `${t[frameSize(n)]} · ${FRAME_DIM[frameSize(n)]}` }));
+          frameEl("b", { textContent: "#" + n }), img, frameEl("small", { textContent: `${t[frameSize(n)]} · ${FRAME_DIM[frameSize(n)]}` }),
+          frameEl("details", {}, frameEl("summary", { textContent: t.where }), frameEl("img", { loading: "lazy", alt: `${t.where} #${n}`, src: `img/sitio/${frameFile(n)}`, style: "width:100%;height:auto;aspect-ratio:4/3;border-radius:8px" })));
         if (used) card.append(frameEl("span", { textContent: t.taken }));
         else card.append(tag(frameSize(n), price, when),
           frameEl("button", { type: "button", className: "btn gold", textContent: price ? t.buy : t.askprice, onclick: () => {
