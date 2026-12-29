@@ -7,7 +7,7 @@ function ownerPromo(robot, box, send) {
   const li = (text, ...buttons) => el("li", {}, el("span", { textContent: text }), ...buttons);
   const btn = (label, cls, fn) => el("button", { type: "button", className: cls, textContent: label, onclick: fn });
   const TIME = [["24", "⟦1 day¦1 día⟧"], ["72", "⟦3 days¦3 días⟧"], ["168", "⟦7 days¦7 días⟧"], ["720", "⟦30 days¦30 días⟧"]];
-  const PLAN = [["vip", "⟦VIP (7 days)¦VIP (7 días)⟧"], ["premium", "⟦VIP Premium (30 days)¦VIP Premium (30 días)⟧"]];
+  const PLAN = [["vip", "⟦VIP (21 days)¦VIP (21 días)⟧"], ["premium", "⟦VIP Premium (30 days)¦VIP Premium (30 días)⟧"]];
   const field = (label, input) => el("label", { className: "promofield" }, el("span", { textContent: label }), input);
   const time = () => el("select", {}, ...opts(TIME)), plan = () => el("select", {}, ...opts(PLAN));
 

@@ -314,3 +314,16 @@ h2::after{content:"❀";display:block;font-size:1.1rem;color:var(--gold);margin-
 @media(max-width:900px){#burger{display:block}.nav{flex-direction:row}.nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(52,14,32,.97);padding:18px}.nav nav.open{display:flex}}
 @media(max-width:640px){.cups{grid-template-columns:1fr 1fr;gap:10px}.wrap{padding-top:64px}.menu{grid-template-columns:repeat(2,1fr)}.logo img{height:38px}.framegrid{grid-template-columns:1fr 1fr}.belt img{height:88px}}
 @media(prefers-reduced-motion:reduce){#petals{display:none}.item,.cup,.card{opacity:1;transform:none}}
+
+.viptour{margin-top:28px;text-align:center}
+.viptabs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.viptabs button{border:1px solid var(--pink);background:transparent;color:var(--text);border-radius:99px;padding:8px 22px;font:inherit;cursor:pointer;transition:background .25s,box-shadow .25s}
+.viptabs button.on{background:var(--pink);color:#2a0b18;box-shadow:0 0 18px var(--pink)}
+.tour{display:none;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tour.on{display:grid;animation:tourin .45s ease}
+.tour figure{margin:0;overflow:hidden;border-radius:14px;border:1px solid rgba(255,123,168,.45);background:var(--panel)}
+.tour img{width:100%;aspect-ratio:10/7;object-fit:cover;display:block;cursor:zoom-in;transition:transform .35s}
+.tour img:hover{transform:scale(1.04)}
+.tour figcaption{padding:8px}
+#partnerbox[hidden]{display:none}
+@keyframes tourin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

@@ -53,7 +53,7 @@ const GUIDE = {
       "Para quitarla: pulsa «Quitar imagen». Vuelven la foto de siempre y el número."]],
     ["👑 Dar VIP o VIP Premium", "#grant-box", "Ir a Dar VIP", [
       "Escribe el nombre de VRChat igual que se ve en el juego, con sus mayúsculas y símbolos.",
-      "Elige VIP (7 días) o VIP Premium (30 días) y pulsa «Dar».",
+      "Elige VIP (21 días) o VIP Premium (30 días) y pulsa «Dar».",
       "La persona recibe el rol sola en unos minutos, si está en el mundo o la próxima vez que entre.",
       "Un VIP Premium puede regalar un VIP a un amigo dentro del mundo mientras dure su Premium."]]], faqTitle: "Si algo no funciona", faq: [
     ["No veo la imagen en el mundo", "Espera 10 minutos. En VRChat, la persona debe tener activada la opción «Allow Untrusted URLs» si su imagen no carga."],
@@ -115,7 +115,7 @@ const GUIDE = {
       "To remove it: press “Remove image”. The usual photo and the number come back."]],
     ["👑 Give VIP or VIP Premium", "#grant-box", "Go to Give VIP", [
       "Write the VRChat name exactly as it looks in the game, with its capitals and symbols.",
-      "Choose VIP (7 days) or VIP Premium (30 days) and press “Give”.",
+      "Choose VIP (21 days) or VIP Premium (30 days) and press “Give”.",
       "The person gets the role by itself in a few minutes, if in the world, or the next time they join.",
       "A VIP Premium can gift one VIP to a friend inside the world while their Premium lasts."]]], faqTitle: "If something does not work", faq: [
     ["I do not see the picture in the world", "Wait 10 minutes. In VRChat, the person must turn on “Allow Untrusted URLs” if the picture does not load."],

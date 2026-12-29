@@ -134,6 +134,7 @@ function openBuy(key, n, title) {
   $("#buy-plan").textContent = title;
   $("#reg-msg").textContent = $("#pay").textContent = $("#pic").textContent = "";
   $("#regform").hidden = false;
+  $("#partnerbox").hidden = key !== "vip";
   if (!$("#buy").open) $("#buy").showModal();
 }
 $$(".buy").forEach(b => b.addEventListener("click", () => {
@@ -147,7 +148,7 @@ $("#regform").addEventListener("submit", async e => {
   if ($("#vrname").value.trim() !== $("#vrname2").value.trim()) { $("#reg-msg").textContent = shopLang().names; return; }
   const button = e.target.querySelector("button");
   button.disabled = true; $("#reg-msg").textContent = "…";
-  const r = await api({ action: "register", token: account.token, name: $("#vrname").value, name2: $("#vrname2").value, plan, n: frameN }).catch(() => ({}));
+  const r = await api({ action: "register", token: account.token, name: $("#vrname").value, name2: $("#vrname2").value, partner: plan === "vip" ? $("#vrpartner").value : "", plan, n: frameN }).catch(() => ({}));
   button.disabled = false;
   if (!r.ok) { $("#reg-msg").textContent = failText(r.error); return; }
   $("#reg-msg").textContent = ""; $("#regform").hidden = true;
@@ -158,7 +159,8 @@ $("#regform").addEventListener("submit", async e => {
 
 // ---------- fotos y animaciones ----------
 const zoom = $("#zoom");
-$$(".grid img,.card .pic img,.cup img").forEach(img => img.addEventListener("click", () => { zoom.querySelector("img").src = img.src; zoom.querySelector("img").alt = img.alt; zoom.showModal(); }));
+$$(".viptabs button").forEach(b => b.addEventListener("click", () => $$(".viptabs button,.tour").forEach(e => e.classList.toggle("on", e.dataset.tour === b.dataset.tour))));
+$$(".grid img,.card .pic img,.cup img,.tour img").forEach(img => img.addEventListener("click", () => { zoom.querySelector("img").src = img.src; zoom.querySelector("img").alt = img.alt; zoom.showModal(); }));
 zoom.addEventListener("click", () => zoom.close());
 const slides = $$(".slides img");
 let current = 0;
