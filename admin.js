@@ -68,7 +68,8 @@ const day = s => new Date(s * 1000).toLocaleDateString();
 const moment = s => new Date(s * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
 
 function render(r, action) {
-  const pp = r.paypal, isOwner = true;
+  const pp = r.paypal, isOwner = r.pays !== false;
+  $("#pay-box").hidden = !isOwner;
   $("#pp-state").textContent = !pp.connected ? "✖ ⟦Not connected.¦Sin conectar.⟧"
     : pp.env === "sandbox" ? `⚠ ⟦Test mode: no real money¦Modo prueba: no cobra dinero real⟧ (${pp.id}).` : `✔ ⟦Connected: payments go to your PayPal¦Conectado: los pagos llegan a tu PayPal⟧ (${pp.id}).`;
   $("#pp-state").className = "ppstate " + (!pp.connected ? "bad" : pp.env === "sandbox" ? "warn" : "good");
