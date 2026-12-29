@@ -145,11 +145,15 @@ function logout() {
   show("login");
 }
 
+// El navegador pregunta si guarda la contraseña (Chrome, Edge y parecidos). La web no la guarda.
+function offerSave(email, password) {
+  if (window.PasswordCredential) navigator.credentials.store(new PasswordCredential({ id: email.trim(), password, name: "Hailey Baby" })).catch(() => {});
+}
 $("#login").addEventListener("submit", async e => {
   e.preventDefault();
   loginEmail = $("#email").value;
   const r = await call({ action: "login", email: loginEmail, password: $("#password").value });
-  if (r.ok) { $("#password").value = ""; show("step2"); $("#code").focus(); }
+  if (r.ok) { offerSave(loginEmail, $("#password").value); $("#password").value = ""; show("step2"); $("#code").focus(); }
 });
 $("#step2").addEventListener("submit", async e => {
   e.preventDefault();
@@ -169,7 +173,7 @@ $("#f-send").addEventListener("click", async () => {
 $("#forgot").addEventListener("submit", async e => {
   e.preventDefault();
   const r = await call({ action: "setPassword", email: $("#f-email").value, code: $("#f-code").value, password: $("#f-pass").value });
-  if (r.ok) { $("#f-code").value = $("#f-pass").value = ""; show("login"); say("⟦Password saved. Sign in now.¦Contraseña guardada. Ya puedes entrar.⟧"); }
+  if (r.ok) { offerSave($("#f-email").value, $("#f-pass").value); $("#f-code").value = $("#f-pass").value = ""; show("login"); say("⟦Password saved. Sign in now.¦Contraseña guardada. Ya puedes entrar.⟧"); }
 });
 $("#grantform").addEventListener("submit", async e => {
   e.preventDefault();
