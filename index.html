@@ -17,7 +17,7 @@
   <a class="logo" href="#top"><img src="img/logo.webp" alt="Hailey Baby"></a>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="menu">
-    <a href="#novedades"><span class="en">New</span><span class="es">Novedades</span></a><a href="#salas"><span class="en">Rooms</span><span class="es">Salas</span></a><a href="#carta"><span class="en">Menu</span><span class="es">Carta</span></a><a href="#vip">VIP</a><a href="#frames"><span class="en">Frames</span><span class="es">Cuadros</span></a><a href="#fotos"><span class="en">Photos</span><span class="es">Fotos</span></a>
+    <a href="#novedades"><span class="en">New</span><span class="es">Novedades</span></a><a href="#salas"><span class="en">Rooms</span><span class="es">Salas</span></a><a href="#carta"><span class="en">Menu</span><span class="es">Carta</span></a><a href="#vip">VIP</a><a href="#pagos"><span class="en">Payments</span><span class="es">Pagos</span></a><a href="#frames"><span class="en">Frames</span><span class="es">Cuadros</span></a><a href="#fotos"><span class="en">Photos</span><span class="es">Fotos</span></a>
     <a href="#registro" class="navbtn full" id="nav-reg"><span class="en">Register</span><span class="es">Registrarse</span></a><a href="admin.html" class="navbtn">♛ <span class="en">Administrators</span><span class="es">Administradores</span></a>
   </nav>
 </header>
@@ -84,13 +84,20 @@
     </div>
     <div class="gift reveal"><h3><span class="en">How it works</span><span class="es">Cómo funciona</span></h3>
       <ol class="how"><li><b>1</b><span class="en">Register with your email</span><span class="es">Regístrate con tu correo</span></li><li><b>2</b><span class="en">Choose VIP or a frame and write your VRChat name</span><span class="es">Elige VIP o un cuadro y escribe tu nombre de VRChat</span></li><li><b>3</b><span class="en">Pay the way you like</span><span class="es">Paga como prefieras</span></li><li><b>4</b><span class="en">It is accepted and appears in the world by itself</span><span class="es">Se acepta y aparece solo en el mundo</span></li></ol>
-      <h3 style="margin-top:26px"><span class="en">Ways to pay</span><span class="es">Formas de pago</span></h3><div class="paychips" id="paychips"></div></div>
+      <p class="center" style="margin-top:22px"><a class="btn ghost" href="#pagos"><span class="en">See the ways to pay</span><span class="es">Ver las formas de pago</span></a></p></div>
   <div class="viptour reveal">
       <h3><span class="en">See your area</span><span class="es">Mira tu zona</span></h3>
       <div class="viptabs"><button type="button" class="on" data-tour="vip">VIP</button><button type="button" data-tour="premium">VIP Premium</button></div>
       <div class="tour on" data-tour="vip"><figure><img loading="lazy" src="img/sitio/zona_vip.jpg" alt="Zona VIP del salón"><figcaption><span class="en">VIP nook in the lounge</span><span class="es">Zona VIP del salón</span></figcaption></figure></div>
       <div class="tour" data-tour="premium"><figure><img loading="lazy" src="img/sitio/zona_premium.jpg" alt="Sala VIP Premium del corazón"><figcaption><span class="en">VIP Premium heart room</span><span class="es">Sala VIP Premium del corazón</span></figcaption></figure><figure><img loading="lazy" src="img/sitio/collares.jpg" alt="Los cuatro collares VIP Premium"><figcaption><span class="en">The four VIP Premium pieces</span><span class="es">Los cuatro collares VIP Premium</span></figcaption></figure><figure><img loading="lazy" src="img/sitio/zona_vip.jpg" alt="También la zona VIP del salón"><figcaption><span class="en">Also the VIP nook</span><span class="es">También la zona VIP del salón</span></figcaption></figure></div>
     </div>
+  </section>
+
+  <section class="wrap" id="pagos"><h2><span class="en">Support and payments</span><span class="es">Apoyo y pagos</span></h2>
+    <p class="lead"><span class="en">Patreon and the other ways to pay for your VIP or your frame.</span><span class="es">Patreon y las demás formas de pagar tu VIP o tu cuadro.</span></p>
+    <div class="center" id="payadmin"></div>
+    <div class="paycards" id="paycards"></div>
+    <p class="payhint"><span class="en">To receive a VIP or a frame, order it here first with your VRChat name and pay after that. With Patreon and the other links, the team checks the payment and approves it by hand.</span><span class="es">Para recibir un VIP o un cuadro, pídelo primero aquí con tu nombre de VRChat y paga después. Con Patreon y los demás enlaces, el equipo comprueba el pago y lo aprueba a mano.</span></p>
   </section>
 
   <section class="wrap" id="frames"></section>
@@ -162,6 +169,7 @@
 <script src="frames.js"></script>
 <script src="chat.js"></script>
 <script src="carta.js"></script>
+<script src="pay-editor.js"></script>
 <script src="app.js"></script>
 <script src="youtube.js"></script>
 </body>

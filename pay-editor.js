@@ -6,7 +6,7 @@ const PAY_TEXT = {
     bad: "That does not look right. Type only your username, or paste your full link.",
     emailWarn: "Buyers will see this email address. A PayPal.Me link is safer.",
     other: "Another method", otherName: "Name (for example: Zelle or bank transfer)", otherValue: "Account number (IBAN) and name, or https link",
-    add: "+ Add another method", save: "Save payment methods", fix: "Fix the fields marked in red first.", max: "You can save up to 14 methods.",
+    add: "+ Add another method", clear: "Remove", save: "Save payment methods", fix: "Fix the fields marked in red first.", max: "You can save up to 14 methods.",
     unsaved: "You have changes that are not saved yet.", saved: "Payment methods saved.",
     after: "After saving, press “Test my link” and check that the page shows YOUR name.",
     PayPal: ["Open paypal.me and sign in with your PayPal account.", "Create your PayPal.Me link, or copy it if you already have one.", "It looks like paypal.me/YourName. Type only YourName in the box below."],
@@ -25,7 +25,7 @@ const PAY_TEXT = {
     bad: "Eso no parece correcto. Escribe solo tu nombre de usuario o pega tu enlace completo.",
     emailWarn: "Los compradores verán este correo. Es más seguro un enlace PayPal.Me.",
     other: "Otro método", otherName: "Nombre (por ejemplo: Zelle, Bizum o transferencia)", otherValue: "Número de cuenta (IBAN) y titular, o enlace https",
-    add: "+ Añadir otro método", save: "Guardar métodos de pago", fix: "Corrige primero las casillas en rojo.", max: "Puedes guardar hasta 14 métodos.",
+    add: "+ Añadir otro método", clear: "Quitar", save: "Guardar métodos de pago", fix: "Corrige primero las casillas en rojo.", max: "Puedes guardar hasta 14 métodos.",
     unsaved: "Tienes cambios sin guardar.", saved: "Métodos de pago guardados.",
     after: "Después de guardar, pulsa «Probar mi enlace» y comprueba que la página muestra TU nombre.",
     PayPal: ["Entra en paypal.me e inicia sesión con tu cuenta de PayPal.", "Crea tu enlace PayPal.Me, o cópialo si ya lo tienes.", "Es como paypal.me/TuNombre. Escribe solo TuNombre en la casilla de abajo."],
@@ -61,8 +61,8 @@ function payValue(method, raw) {
   return method.user.test(user) ? method.base + user : null;
 }
 
-function renderPayEditor(form, pay, onSave) {
-  let lang = localStorage.getItem("payLang") || (navigator.language.startsWith("es") ? "es" : "en");
+function renderPayEditor(form, pay, onSave, fixedLang) {
+  let lang = fixedLang || localStorage.getItem("payLang") || (navigator.language.startsWith("es") ? "es" : "en");
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const known = PAY_METHODS.map(m => m.label.toLowerCase());
   const state = {
@@ -81,11 +81,12 @@ function renderPayEditor(form, pay, onSave) {
       const input = el("input", { value: state.main[i], placeholder: t.you, ariaLabel: m.label, autocomplete: "off", spellcheck: false });
       const preview = el("p", { className: "paypreview" });
       const test = el("a", { className: "btn ghost", textContent: t.test, target: "_blank", rel: "noopener noreferrer" });
+      const clear = el("button", { type: "button", className: "link", textContent: "✖ " + t.clear, onclick: () => { input.value = state.main[i] = ""; touch(); update(); } });
       const update = () => {
         const value = payValue(m, input.value), isLink = !!value && value.startsWith("https://");
         input.classList.toggle("bad", value === null);
         preview.textContent = value === null ? t.bad : value === "" ? t.empty : `${t.preview}: ${value}${isLink ? "" : " — " + t.emailWarn}`;
-        test.hidden = !isLink;
+        test.hidden = !isLink; clear.hidden = !input.value;
         if (isLink) test.href = value; else test.removeAttribute("href");
       };
       input.addEventListener("input", () => { state.main[i] = input.value; touch(); update(); });
@@ -94,12 +95,13 @@ function renderPayEditor(form, pay, onSave) {
       steps.open = !state.main[i] && i === 0;
       const base = m.base.replace("https://", "");
       return el("div", { className: "paycard" }, el("h4", { textContent: m.label }), steps,
-        el("label", { className: "payfield" }, el("span", { textContent: base }), input), preview, test);
+        el("label", { className: "payfield" }, el("span", { textContent: base }), input), preview, test, clear);
     });
 
     const others = state.other.map(o => el("div", { className: "payrow" },
       el("input", { value: o.label, placeholder: t.otherName, ariaLabel: t.otherName, maxLength: 40, oninput: e => { o.label = e.target.value; touch(); } }),
-      el("input", { value: o.value, placeholder: t.otherValue, ariaLabel: t.otherValue, maxLength: 200, oninput: e => { o.value = e.target.value; touch(); } })));
+      el("input", { value: o.value, placeholder: t.otherValue, ariaLabel: t.otherValue, maxLength: 200, oninput: e => { o.value = e.target.value; touch(); } }),
+      el("button", { type: "button", className: "link", textContent: "✖ " + t.clear, onclick: () => { state.other.splice(state.other.indexOf(o), 1); if (!state.other.length) state.other.push({ label: "", value: "" }); touch(); draw(); } })));
     const add = el("button", { type: "button", className: "link", textContent: t.add, hidden: state.other.length >= 6,
       onclick: () => { state.other.push({ label: "", value: "" }); touch(); draw(); } });
 

@@ -2,8 +2,8 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const TX = {
-  en: { need: "Tick the 18+ box first.", err: "Something went wrong. Try again.", code: "Wrong or expired code.", wait: "Wait a minute before asking for another code.", limit: "Too many today. Try tomorrow.", taken: "That name is already waiting with another email.", mail: "Your email", codeph: "6-digit code", sent: "We sent a code to your email. Check spam too.", first: "Register first (it is free) and your purchase opens by itself.", nopay: "Ways to pay coming soon.", no_links: "The club is still setting up the payments. Write to us in the chat.", reg_name: "Your VRChat name", card: "Card", cats: ["All", "Bubble tea", "Milkshakes", "Dumplings", "VIP glasses", "VIP dumplings"] },
-  es: { need: "Marca primero la casilla de mayor de 18.", err: "Algo falló. Prueba otra vez.", code: "Código incorrecto o caducado.", wait: "Espera un minuto antes de pedir otro código.", limit: "Demasiados hoy. Prueba mañana.", taken: "Ese nombre ya está pendiente con otro correo.", mail: "Tu correo", codeph: "Código de 6 números", sent: "Te mandamos un código a tu correo. Mira también en spam.", first: "Regístrate primero (es gratis) y tu compra se abre sola.", nopay: "Formas de pago muy pronto.", no_links: "El club todavía está preparando los pagos. Escríbenos por el chat.", reg_name: "Tu nombre de VRChat", card: "Tarjeta", cats: ["Todo", "Bubble tea", "Malteadas", "Dumplings", "Copas VIP", "Dumplings VIP"] }
+  en: { need: "Tick the 18+ box first.", err: "Something went wrong. Try again.", code: "Wrong or expired code.", wait: "Wait a minute before asking for another code.", limit: "Too many today. Try tomorrow.", taken: "That name is already waiting with another email.", mail: "Your email", codeph: "6-digit code", sent: "We sent a code to your email. Check spam too.", first: "Register first (it is free) and your purchase opens by itself.", no_links: "The club is still setting up the payments. Write to us in the chat.", reg_name: "Your VRChat name", card: "Card", cats: ["All", "Bubble tea", "Milkshakes", "Dumplings", "VIP glasses", "VIP dumplings"] },
+  es: { need: "Marca primero la casilla de mayor de 18.", err: "Algo falló. Prueba otra vez.", code: "Código incorrecto o caducado.", wait: "Espera un minuto antes de pedir otro código.", limit: "Demasiados hoy. Prueba mañana.", taken: "Ese nombre ya está pendiente con otro correo.", mail: "Tu correo", codeph: "Código de 6 números", sent: "Te mandamos un código a tu correo. Mira también en spam.", first: "Regístrate primero (es gratis) y tu compra se abre sola.", no_links: "El club todavía está preparando los pagos. Escríbenos por el chat.", reg_name: "Tu nombre de VRChat", card: "Tarjeta", cats: ["Todo", "Bubble tea", "Malteadas", "Dumplings", "Copas VIP", "Dumplings VIP"] }
 };
 const text = k => (TX[document.documentElement.lang] || TX.en)[k];
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -30,7 +30,7 @@ function setLang(l) {
   $("#gm").placeholder = text("mail"); $("#gc").placeholder = text("codeph");
   const st = shopLang();
   $("#name-rule").textContent = st.rule; $("#name2-label").textContent = st.name2; $("#sure-text").textContent = st.sure;
-  drawMenu(); payChips();
+  drawMenu(); payCards(); payAdmin();
 }
 const globe = $("#globe"), langs = $("#langs");
 globe.addEventListener("click", e => { e.stopPropagation(); langs.hidden = !langs.hidden; globe.setAttribute("aria-expanded", !langs.hidden); });
@@ -40,8 +40,53 @@ $("#burger").addEventListener("click", () => $("#burger").setAttribute("aria-exp
 $("#menu").addEventListener("click", () => $("#menu").classList.remove("open"));
 
 // ---------- formas de pago visibles: solo las que están puestas en el panel ----------
-let ways = [];
-function payChips() { $("#paychips").replaceChildren(...(ways.length ? ways : [text("nopay")]).map(w => shopEl("span", { textContent: w === "card" ? "💳 " + text("card") : w }))); }
+let ways = [], wayLinks = {};
+const WAY_T = {
+  en: { edit: "✏️ Add or remove payments", expired: "Your session has ended. Sign in again from Administrators.", auto: "Automatic PayPal and card payments are set up in the panel.", close: "Close", soon: "Coming soon", open: "Open", order: "Choose my VIP", other: "The details appear when you place your order.", Patreon: "Support the club from its Patreon page.", PayPal: "Pay with your PayPal account.", card: "Card or Cash App, on Stripe's secure page.", "Ko-fi": "Support the club from Ko-fi.", "Buy Me a Coffee": "Buy the club a coffee." },
+  es: { edit: "✏️ Poner o quitar cobros", expired: "Tu sesión ha terminado. Entra otra vez desde Administradores.", auto: "PayPal automático y tarjeta se conectan en el panel.", close: "Cerrar", soon: "Muy pronto", open: "Abrir", order: "Elegir mi VIP", other: "Los datos salen al hacer tu pedido.", Patreon: "Apoya al club desde su página de Patreon.", PayPal: "Paga con tu cuenta de PayPal.", card: "Tarjeta o Cash App, en la página segura de Stripe.", "Ko-fi": "Apoya al club desde Ko-fi.", "Buy Me a Coffee": "Invita al club a un café." }
+};
+const WAY_ICON = { Patreon: "🧡", PayPal: "🅿️", card: "💳", "Ko-fi": "☕", "Buy Me a Coffee": "☕" };
+const WAY_HOST = /^https:\/\/(www\.)?(patreon\.com|ko-fi\.com|buymeacoffee\.com)\//i;
+// Patreon, PayPal y tarjeta salen siempre (si no están puestos, «muy pronto»); los demás, solo si están puestos
+function payCards() {
+  const t = WAY_T[document.documentElement.lang] || WAY_T.en;
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  $("#paycards").replaceChildren(...[...new Set(["Patreon", "PayPal", "card", ...ways])].map(w => {
+    const on = ways.includes(w), link = has(wayLinks, w) && WAY_HOST.test(wayLinks[w]) ? wayLinks[w] : "";
+    const card = shopEl("article", { className: "paycard2" + (on ? "" : " off") }, shopEl("i", { textContent: has(WAY_ICON, w) ? WAY_ICON[w] : "💗", ariaHidden: "true" }),
+      shopEl("h3", { textContent: w === "card" ? text("card") : w }), shopEl("p", { textContent: has(WAY_ICON, w) ? t[w] : t.other }));
+    card.append(!on ? shopEl("span", { className: "tag", textContent: t.soon })
+      : link ? shopEl("a", { className: "btn hot", href: link, target: "_blank", rel: "noopener noreferrer", textContent: t.open + " " + w })
+      : shopEl("a", { className: "btn ghost", href: "#vip", textContent: t.order }));
+    return card;
+  }));
+}
+
+// Editor en el mismo apartado: el botón solo sale con la sesión del panel, y quien decide es el servidor (administración y moderación)
+function payAdmin() {
+  const t = WAY_T[document.documentElement.lang] || WAY_T.en;
+  $("#payadmin").replaceChildren(...(sessionStorage.getItem("ownerToken") ? [shopEl("button", { type: "button", className: "btn gold", textContent: t.edit, onclick: payEdit })] : []));
+}
+async function payEdit() {
+  const t = WAY_T[document.documentElement.lang] || WAY_T.en, token = sessionStorage.getItem("ownerToken") || "";
+  const note = shopEl("p", { className: "paynote", role: "status", textContent: "…" }), form = shopEl("form");
+  const d = shopEl("dialog", { className: "chatbox" }, shopEl("h3", { textContent: t.edit }), form, note,
+    shopEl("p", {}, shopEl("a", { className: "plink", href: "admin.html", textContent: t.auto })), shopEl("button", { type: "button", className: "btn ghost", textContent: t.close, onclick: () => d.close() }));
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d); d.showModal();
+  const fail = r => { note.textContent = r.error === "session" || r.error === "forbidden" ? t.expired : text("err"); };
+  const r = await api({ action: "list", token }).catch(() => ({}));
+  if (!r.ok || r.pays === false) return fail(r.ok ? { error: "forbidden" } : r);
+  note.textContent = "";
+  const save = async (list, done) => {
+    note.textContent = "…";
+    const x = await api({ action: "setpay", token, pay: list }).catch(() => ({}));
+    if (!x.ok) return fail(x);
+    renderPayEditor(form, x.pay, save, document.documentElement.lang); note.textContent = "✔ " + done; loadWays();
+  };
+  renderPayEditor(form, r.pay, save, document.documentElement.lang);
+}
+const loadWays = () => api({ action: "config" }).then(c => { ways = [...new Set([...(c.paypal ? ["PayPal"] : []), ...(c.card ? ["card"] : []), ...(c.methods || [])])]; wayLinks = c.links || {}; payCards(); }).catch(() => {});
 
 // ---------- cuenta y registro ----------
 let account = null, inside = false, wanted = null, frameView = null;
@@ -202,7 +247,7 @@ let onVideo = null, video = "";
     }
   } catch {}
 })();
-api({ action: "config" }).then(c => { ways = [...new Set([...(c.paypal ? ["PayPal"] : []), ...(c.card ? ["card"] : []), ...(c.methods || [])])]; payChips(); }).catch(() => {});
+loadWays();
 
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch {}
