@@ -331,3 +331,7 @@ h2::after{content:"❀";display:block;font-size:1.1rem;color:var(--gold);margin-
 #partnerbox[hidden]{display:none}
 @keyframes tourin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .topics{border:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.topics legend{color:var(--gold);font-weight:700;margin:0 auto 8px}.topics label{cursor:pointer}.topics input{position:absolute;opacity:0;width:1px;height:1px}.topics span{display:block;border:1px solid var(--pink);border-radius:99px;padding:8px 14px}.topics input:checked+span{background:var(--gold);color:#2a1500;border-color:var(--gold);font-weight:700}.topics input:focus-visible+span{outline:2px solid #fff}
+
+.petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px}.petgrid figure{margin:0;background:var(--panel);border:1px solid rgba(255,123,168,.5);border-radius:16px;overflow:hidden;text-align:center}.petgrid img{width:100%;aspect-ratio:1;display:block}.petgrid figcaption{padding:8px 6px 10px;font-size:14px}.petgrid .rara{border:2px solid #ffd27a;box-shadow:0 0 16px rgba(255,210,122,.35)}@media(max-width:640px){.petgrid{grid-template-columns:repeat(3,1fr);gap:8px}.petgrid figcaption{font-size:12px}}
+
+#mascotas .cards{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
