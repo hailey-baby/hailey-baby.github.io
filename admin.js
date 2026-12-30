@@ -116,6 +116,13 @@ function render(r, action) {
 // Zona del creador: bloqueo, peticiones de ayuda y registro de cambios
 let isFrozen = false;
 function renderCreator(r) {
+  $("#pets-box").hidden = !r.pets; // hasta que el servidor no se actualiza, no sale
+  if (r.pets) $("#petslist").replaceChildren(...r.pets.names.map((name, i) => {
+    const l = document.createElement("label"), c = Object.assign(document.createElement("input"), { type: "checkbox", value: i + 1, checked: r.pets.on.includes(i + 1) });
+    l.append(c, ` ${i + 1}. ${name}${i >= 5 ? " ★ ultra rara" : ""}`);
+    return l;
+  }));
+  $("#pets-save").onclick = async () => { if (await send("petsSet", { on: [...document.querySelectorAll("#petslist input:checked")].map(c => +c.value) })) say("Guardado."); };
   isFrozen = r.frozen;
   $("#owner-now").textContent = r.owner || "—";
   $("#lock-state").textContent = isFrozen ? "🔒 Bloqueado: el dueño no puede entrar y no se cobra." : "✔ Todo normal: el dueño puede entrar.";

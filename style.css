@@ -335,3 +335,4 @@ h2::after{content:"❀";display:block;font-size:1.1rem;color:var(--gold);margin-
 .petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px}.petgrid figure{margin:0;background:var(--panel);border:1px solid rgba(255,123,168,.5);border-radius:16px;overflow:hidden;text-align:center}.petgrid img{width:100%;aspect-ratio:1;display:block}.petgrid figcaption{padding:8px 6px 10px;font-size:14px}.petgrid .rara{border:2px solid #ffd27a;box-shadow:0 0 16px rgba(255,210,122,.35)}@media(max-width:640px){.petgrid{grid-template-columns:repeat(3,1fr);gap:8px}.petgrid figcaption{font-size:12px}}
 
 #mascotas .cards{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.petsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;text-align:left}.petsgrid label{padding:8px 10px;border:1px solid rgba(255,123,168,.5);border-radius:10px;cursor:pointer}
